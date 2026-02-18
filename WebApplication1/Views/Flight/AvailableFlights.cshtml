@@ -1,0 +1,62 @@
+﻿@model IEnumerable<WebApplication1.Models.Flight>
+
+
+@{
+    ViewBag.Title = "Available Flights";
+}
+
+<div class="container py-4">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <h2 class="mb-0">Available Flights</h2>
+        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">New Search</a>
+    </div>
+
+    <div class="alert alert-info">
+        <div class="fw-semibold mb-1">Search Details</div>
+        <div class="row g-2">
+            <div class="col-md-3"><span class="text-muted">Trip Type:</span> @ViewBag.TripType</div>
+            <div class="col-md-3"><span class="text-muted">Class:</span> @ViewBag.TravelClass</div>
+            <div class="col-md-3"><span class="text-muted">Fare Type:</span> @ViewBag.SpecialFare</div>
+            <div class="col-md-3"><span class="text-muted">Departure:</span> @(((DateTime)ViewBag.DepartureDate).ToString("dd-MMM-yyyy"))</div>
+
+            @if (ViewBag.TripType == "RoundTrip" && ViewBag.ReturnDate != null)
+            {
+                <div class="col-md-3"><span class="text-muted">Return:</span> @(((DateTime)ViewBag.ReturnDate).ToString("dd-MMM-yyyy"))</div>
+            }
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Flight No</th>
+                            <th>Source</th>
+                            <th>Destination</th>
+                            <th>Available Seats</th>
+                            <th>Fare</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@item.FlightNumber</td>
+                                <td>@item.Source</td>
+                                <td>@item.Destination</td>
+                                <td>@item.AvailableSeats</td>
+                                <td>@item.Fare</td>
+                                <td class="text-end">
+                                    <a href="@Url.Action("ReviewDetails", "Flight", new { flightId = item.FlightId })" class="btn btn-primary btn-sm">Book</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

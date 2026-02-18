@@ -1,0 +1,31 @@
+﻿
+@{
+    ViewBag.Title = "Book";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="mb-3">Book Ticket</h2>
+
+                    @using (Html.BeginForm())
+                    {
+                        <input type="hidden" name="flightId" value="@ViewBag.FlightId" />
+
+                        <div class="mb-3">
+                            @Html.Label("bookSeats", "No of Seats", new { @class = "form-label" })
+                            @Html.TextBox("seats", null, new { @class = "form-control", id = "bookSeats", type = "number", min = "1", required = "required" })
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                            <a href="@Url.Action("Dashboard")" class="btn btn-outline-secondary">Back</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

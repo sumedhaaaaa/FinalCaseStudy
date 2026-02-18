@@ -1,0 +1,48 @@
+﻿@model WebApplication1.Models.Booking
+
+
+<div class="text-white">
+
+    <h4 class="mb-3">Booking Details</h4>
+
+    <div class="mb-2">
+        <strong>Booking ID:</strong> @Model.BookingId
+    </div>
+
+    <div class="mb-2">
+        <strong>Flight:</strong> @Model.Flight.FlightNumber
+    </div>
+
+    <div class="mb-2">
+        <strong>From:</strong> @Model.Flight.Source
+    </div>
+
+    <div class="mb-2">
+        <strong>To:</strong> @Model.Flight.Destination
+    </div>
+
+    <div class="mb-2">
+        <strong>Departure:</strong> @Model.DepartureDate
+    </div>
+
+    <div class="mb-2">
+        <strong>Seats:</strong> @Model.NoOfSeats
+    </div>
+
+    <div class="mb-2">
+        <strong>Travel Class:</strong> @Model.TravelClass
+    </div>
+
+    <div class="mb-2">
+        <strong>Special Fare:</strong> @Model.SpecialFare
+    </div>
+
+    <div class="mb-2">
+        <strong>Status:</strong> @Model.Status
+    </div>
+
+    <div class="mb-2">
+        <strong>Total:</strong> ₹ @Model.TotalAmount
+    </div>
+
+</div>

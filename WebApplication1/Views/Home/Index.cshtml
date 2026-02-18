@@ -1,0 +1,185 @@
+﻿@{
+    ViewBag.Title = "Home";
+}
+
+<div class="py-4">
+    <div class="p-5 mb-4 bg-light rounded-3 border">
+        <div class="container-fluid py-3">
+            <h1 class="display-5 fw-semibold">Welcome to Flight Reservation System</h1>
+            <p class="col-md-8 fs-5 text-muted mb-4">Search, book and travel easily.</p>
+            <a href="@Url.Action("ChooseLogin", "Home")" class="btn btn-primary btn-lg">Get Started</a>
+        </div>
+    </div>
+
+    <div class="container px-0">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-9">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+
+                        <h3 class="card-title mb-4 text-center">Search Flights</h3>
+
+                        <!-- 🔥 Special Fare Tabs -->
+                        <div class="mb-4">
+                            <div class="d-flex gap-3 flex-wrap justify-content-center">
+
+                                <div class="fare-option active" onclick="selectFare(this, 'Regular')">
+                                    <h6 class="mb-1">Regular</h6>
+                                    <small>Regular fares</small>
+                                </div>
+
+                                <div class="fare-option" onclick="selectFare(this, 'Student')">
+                                    <h6 class="mb-1">Student</h6>
+                                    <small>Extra discounts/baggage</small>
+                                </div>
+
+                                <div class="fare-option" onclick="selectFare(this, 'Armed Forces')">
+                                    <h6 class="mb-1">Armed Forces</h6>
+                                    <small>Up to ₹600 off</small>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <form method="post" action="/Flight/Search">
+
+                            <!-- Hidden Special Fare Value -->
+                            <input type="hidden" name="specialFare" id="specialFare" value="Regular" />
+
+                            <!-- Trip Type -->
+                            <fieldset class="mb-3">
+                                <legend class="col-form-label pt-0">Trip Type</legend>
+                                <div class="d-flex gap-4 flex-wrap">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="tripType" id="tripOneWay" value="OneWay" checked />
+                                        <label class="form-check-label" for="tripOneWay">One Way</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="tripType" id="tripRoundTrip" value="RoundTrip" />
+                                        <label class="form-check-label" for="tripRoundTrip">Round Trip</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Source & Destination -->
+                            <div class="row g-3">
+                                <div class="col-md-5">
+                                    <label class="form-label" for="source">From</label>
+                                    <input type="text" id="source" name="source"
+                                           class="form-control"
+                                           placeholder="Source" required />
+                                </div>
+
+                                <div class="col-md-5">
+                                    <label class="form-label" for="destination">To</label>
+                                    <input type="text" id="destination" name="destination"
+                                           class="form-control"
+                                           placeholder="Destination" required />
+                                </div>
+
+                                <div class="col-md-2 d-grid align-self-end">
+                                    <button type="submit" class="btn btn-success">Search</button>
+                                </div>
+                            </div>
+
+                            <!-- Departure & Return Date -->
+                            <div class="row g-3 mt-1">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="departureDate">Departure Date</label>
+                                    <input type="date"
+                                           id="departureDate"
+                                           name="departureDate"
+                                           class="form-control"
+                                           min="@DateTime.Now.ToString("yyyy-MM-dd")"
+                                           required />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" for="returnDate">Return Date</label>
+                                    <input type="date"
+                                           id="returnDate"
+                                           name="returnDate"
+                                           class="form-control"
+                                           min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                                </div>
+                            </div>
+
+                            <!-- Travel Class -->
+                            <div class="row g-3 mt-1">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="travelClass">Travel Class</label>
+                                    <select id="travelClass" name="travelClass" class="form-select">
+                                        <option value="Economy">Economy</option>
+                                        <option value="Premium Economy">Premium Economy</option>
+                                        <option value="Business">Business</option>
+                                        <option value="First Class">First Class</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section styles{
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
+}
+
+@section scripts{
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <script>
+        $(function () {
+
+            $("#source").autocomplete({
+                source: '@Url.Action("GetCities", "Home")',
+                minLength: 1
+            });
+
+            $("#destination").autocomplete({
+                source: '@Url.Action("GetCities", "Home")',
+                minLength: 1
+            });
+
+            $("input[name='departureDate']").change(function () {
+                var depDate = $(this).val();
+                $("input[name='returnDate']").attr("min", depDate);
+            });
+
+            $("input[name='tripType']").change(function () {
+
+                if ($(this).val() === "OneWay") {
+                    $("#returnDate").val("");
+                    $("#returnDate").prop("disabled", true);
+                }
+                else {
+                    $("#returnDate").prop("disabled", false);
+                }
+            });
+
+            if ($("input[name='tripType']:checked").val() === "OneWay") {
+                $("#returnDate").prop("disabled", true);
+            }
+
+        });
+
+        // 🔥 Fare Selection Function
+        function selectFare(element, type) {
+
+            document.getElementById("specialFare").value = type;
+
+            var options = document.getElementsByClassName("fare-option");
+
+            for (var i = 0; i < options.length; i++) {
+                options[i].classList.remove("active");
+            }
+
+            element.classList.add("active");
+        }
+    </script>
+}

@@ -1,0 +1,185 @@
+﻿@model WebApplication1.Models.Flight
+
+@{
+    ViewBag.Title = "Select Seats";
+
+    int travellerCount = Session["TravellerCount"] != null
+                         ? (int)Session["TravellerCount"]
+                         : 1;
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <!-- HEADER -->
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h2 class="mb-0">Select Your Seats</h2>
+                        <a href="@Url.Action("Dashboard", "Passenger")"
+                           class="btn btn-outline-secondary">
+                            Back
+                        </a>
+                    </div>
+
+                    @using (Html.BeginForm("Book", "Passenger", FormMethod.Post))
+                    {
+                        @Html.Hidden("flightId", Model.FlightId)
+                        @Html.Hidden("selectedSeats", "", new { id = "selectedSeatsInput" })
+
+                        <!-- ERROR MESSAGE -->
+                        if (TempData["SeatError"] != null)
+                        {
+                            <div class="alert alert-danger text-center">
+                                @TempData["SeatError"]
+                            </div>
+                        }
+
+                        <!-- INFO PANEL -->
+                        <div class="alert alert-info text-center">
+                            Travellers: <strong>@travellerCount</strong> |
+                            Seats Selected:
+                            <strong><span id="seatCount">0</span></strong>
+                        </div>
+
+                        <!-- FRONT AIRCRAFT DESIGN -->
+                        <div class="text-center mb-4">
+                            <h6 class="text-muted">FRONT</h6>
+                            <div style="height:40px;width:220px;margin:auto;
+                                        border-top-left-radius:120px;
+                                        border-top-right-radius:120px;
+                                        background:#e9ecef;">
+                            </div>
+                        </div>
+
+                        <!-- SEAT MAP -->
+                        <div class="seat-map">
+
+                            @for (int row = 1; row <= 20; row++)
+                            {
+                                <div class="seat-row">
+
+                                    <span class="row-number">@row</span>
+
+                                    @foreach (var seat in new[] { "A", "B", "C" })
+                                    {
+                                        <div class="seat"
+                                             data-seat="@seat@row"
+                                             onclick="toggleSeat(this)">
+                                            @seat@row
+                                        </div>
+                                    }
+
+                                    <div class="aisle"></div>
+
+                                    @foreach (var seat in new[] { "D", "E", "F" })
+                                    {
+                                        <div class="seat"
+                                             data-seat="@seat@row"
+                                             onclick="toggleSeat(this)">
+                                            @seat@row
+                                        </div>
+                                    }
+
+                                </div>
+                            }
+
+                        </div>
+
+                        <!-- SUBMIT -->
+                        <div class="text-end mt-4">
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg">
+                                Continue to Payment
+                            </button>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- STYLES -->
+<style>
+    .seat-map {
+        text-align: center;
+    }
+
+    .seat-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .row-number {
+        width: 30px;
+        font-size: 14px;
+        color: gray;
+    }
+
+    .seat {
+        width: 40px;
+        height: 40px;
+        margin: 4px;
+        border-radius: 6px;
+        background-color: #dee2e6;
+        line-height: 40px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: 0.2s ease;
+        user-select: none;
+    }
+
+        .seat:hover {
+            background-color: #adb5bd;
+        }
+
+        .seat.selected {
+            background-color: #28a745;
+            color: white;
+        }
+
+    .aisle {
+        width: 25px;
+    }
+</style>
+
+<!-- SCRIPT -->
+<script>
+
+    var selectedSeats = [];
+    var maxSeats = @travellerCount;
+
+    function toggleSeat(element) {
+
+        var seat = element.getAttribute("data-seat");
+
+        if (element.classList.contains("selected")) {
+
+            element.classList.remove("selected");
+            selectedSeats = selectedSeats.filter(s => s !== seat);
+
+        } else {
+
+            // Prevent selecting more seats than travellers
+            if (selectedSeats.length >= maxSeats) {
+                alert("You can only select " + maxSeats + " seat(s).");
+                return;
+            }
+
+            element.classList.add("selected");
+            selectedSeats.push(seat);
+        }
+
+        document.getElementById("selectedSeatsInput").value =
+            selectedSeats.join(",");
+
+        document.getElementById("seatCount").innerText =
+            selectedSeats.length;
+    }
+
+</script>

@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApplication1", "WebApplication1.csproj", "{6602CAB5-25EF-4280-AD84-73EC5D800F0F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tesingfile", "..\Tesingfile\Tesingfile.csproj", "{FCA4049D-7E82-4950-A24F-86337DEBF636}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6602CAB5-25EF-4280-AD84-73EC5D800F0F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6602CAB5-25EF-4280-AD84-73EC5D800F0F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6602CAB5-25EF-4280-AD84-73EC5D800F0F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6602CAB5-25EF-4280-AD84-73EC5D800F0F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FCA4049D-7E82-4950-A24F-86337DEBF636}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FCA4049D-7E82-4950-A24F-86337DEBF636}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FCA4049D-7E82-4950-A24F-86337DEBF636}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FCA4049D-7E82-4950-A24F-86337DEBF636}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {501E1E26-7B05-4EAF-94D4-7E66876E6F4C}
+	EndGlobalSection
+EndGlobal

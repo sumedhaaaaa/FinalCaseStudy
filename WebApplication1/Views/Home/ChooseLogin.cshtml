@@ -1,0 +1,39 @@
+﻿
+@{
+    ViewBag.Title = "Choose Login";
+    // Build query-string URLs explicitly to avoid Razor route-value keys being misread by HTML analyzers.
+    var passengerLoginUrl = (Url.Action("Login", "Account") ?? "/Account/Login") + "?role=Passenger";
+    var adminLoginUrl = (Url.Action("Login", "Account") ?? "/Account/Login") + "?role=Admin";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <h2 class="mb-2">Login Options</h2>
+                    <p class="text-muted mb-4">Choose how you want to sign in.</p>
+
+                    <div class="row g-3 justify-content-center">
+                        <div class="col-md-6">
+                            <div class="d-grid">
+                                <a href="@passengerLoginUrl" class="btn btn-success btn-lg py-3">
+                                    Login as Passenger
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-grid">
+                                <a href="@adminLoginUrl" class="btn btn-danger btn-lg py-3">
+                                    Login as Admin
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

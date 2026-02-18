@@ -1,0 +1,107 @@
+﻿@{
+    ViewBag.Title = "MyBookings";
+}
+
+@model IEnumerable<WebApplication1.Models.sp_GetBookingsByUser_Result>
+
+<div class="container py-4">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <h2 class="mb-0">My Bookings</h2>
+        <a href="@Url.Action("Dashboard")" class="btn btn-outline-secondary">Back</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Flight</th>
+                            <th>Seats</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr onclick="showBookingDetails(@item.BookingId)"
+                                style="cursor:pointer;">
+
+                                <td class="fw-semibold">@item.FlightNumber</td>
+                                <td>@item.NoOfSeats</td>
+                                <td>₹ @item.TotalAmount</td>
+                                <td>
+                                    <span class="badge @(item.Status == "Booked" ? "bg-success" : "bg-secondary")">
+                                        @item.Status
+                                    </span>
+                                </td>
+
+                                <td class="text-end">
+                                    @if (item.Status == "Booked")
+                                    {
+                                        <a href="@Url.Action("Cancel", "Passenger", new { bookingId = item.BookingId })"
+                                           class="btn btn-outline-danger btn-sm"
+                                           onclick="event.stopPropagation();">
+                                            Cancel
+                                        </a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= BOOKING DETAILS MODAL ================= -->
+<div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white p-4 rounded-3">
+
+            <div class="modal-header border-0">
+                <h5 class="modal-title">✈ Ticket Details</h5>
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div id="bookingDetailsContent">
+                Loading...
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+    function showBookingDetails(bookingId) {
+
+        fetch('/Passenger/BookingDetails?bookingId=' + bookingId)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.text();
+            })
+            .then(data => {
+
+                document.getElementById("bookingDetailsContent").innerHTML = data;
+
+                var modal = new bootstrap.Modal(
+                    document.getElementById('bookingModal')
+                );
+
+                modal.show();
+            })
+            .catch(error => {
+                console.error("Error loading booking details:", error);
+                alert("Could not load booking details.");
+            });
+    }
+</script>

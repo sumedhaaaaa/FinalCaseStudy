@@ -1,0 +1,268 @@
+﻿@model WebApplication1.Models.Flight
+
+@{
+    ViewBag.Title = "Review Details";
+}
+
+<div class="container mt-4">
+
+    <!-- 1️⃣ FLIGHT SUMMARY -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light fw-bold">
+            @Model.Source → @Model.Destination
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="fw-bold">@Model.FlightNumber</h5>
+                    <p class="mb-1">
+                        <strong>Departure:</strong> @Model.DepartureTime
+                    </p>
+                    <p class="mb-1">
+                        <strong>Arrival:</strong> @Model.ArrivalTime
+                    </p>
+                </div>
+
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-1">
+                        <strong>Date:</strong>
+                        @Convert.ToDateTime(Session["DepartureDate"]).ToString("dddd, MMM dd")
+                    </p>
+
+                    <h4 class="text-primary fw-bold">
+                        ₹ @Model.Fare
+                    </h4>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="row text-muted small">
+                <div class="col-md-6">
+                    Cabin Baggage: 7 Kg (1 piece)
+                </div>
+                <div class="col-md-6 text-md-end">
+                    Check-in Baggage: 15 Kg (1 piece)
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- 2️⃣ IMPORTANT INFORMATION -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light fw-bold">
+            Important Information
+        </div>
+
+        <div class="card-body small">
+            <ul>
+                <li>Carry no more than 1 check-in and 1 hand baggage per passenger.</li>
+                <li>Boarding pass will be available 6 hours before departure.</li>
+                <li>Unaccompanied minors must follow airline regulations.</li>
+            </ul>
+        </div>
+    </div>
+
+
+    <!-- 3️⃣ TRAVELLER DETAILS -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light fw-bold">
+            Traveller Details
+        </div>
+
+        <div class="card-body">
+
+            @using (Html.BeginForm("ReviewDetails", "Flight", FormMethod.Post))
+            {
+                @Html.Hidden("flightId", Model.FlightId)
+
+                <div id="travellerContainer">
+
+                    <!-- Default Traveller -->
+                    <div class="traveller-block border rounded p-3 mb-3">
+                        <h6 class="fw-bold">Adult 1</h6>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">First Name</label>
+                                <input type="text" name="FirstName[]" class="form-control" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" name="LastName[]" class="form-control" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Gender</label>
+                                <select name="Gender[]" class="form-select">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="btn btn-outline-primary mb-3"
+                        onclick="addTraveller()">
+                    + Add Adult
+                </button>
+
+                <hr />
+
+                <!-- 4️⃣ CONTACT DETAILS -->
+                <h6 class="fw-bold">Contact Details</h6>
+
+                <div class="row g-3 mt-2">
+
+                    <div class="col-md-4">
+                        <label class="form-label">Country Code</label>
+                        <select class="form-select" name="countryCode">
+                            <option value="+91">India (+91)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Mobile</label>
+                        <input type="text" name="mobile" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" required />
+                    </div>
+
+                </div>
+
+                <div class="text-end mt-4">
+                    <button type="button"
+                            class="btn btn-primary px-4"
+                            onclick="showConfirmation()">
+                        Continue to Seat Selection
+                    </button>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade" id="confirmModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3">
+
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Review Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <p class="text-muted small">
+                    Please ensure that the spelling of your name matches your ID proof.
+                </p>
+
+                <div id="confirmationContent"></div>
+
+            </div>
+
+            <div class="modal-footer border-0">
+                <button type="button"
+                        class="btn btn-link"
+                        data-bs-dismiss="modal">
+                    EDIT
+                </button>
+
+                <button type="button"
+                        class="btn btn-success"
+                        onclick="submitForm()">
+                    CONFIRM
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+    var travellerCount = 1;
+
+    function addTraveller() {
+
+        travellerCount++;
+
+        var container = document.getElementById("travellerContainer");
+
+        var block = `
+            <div class="traveller-block border rounded p-3 mb-3">
+                <h6 class="fw-bold">Adult ${travellerCount}</h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">First Name</label>
+                        <input type="text" name="FirstName[]" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" name="LastName[]" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Gender</label>
+                        <select name="Gender[]" class="form-select">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+        `;
+
+        container.insertAdjacentHTML('beforeend', block);
+    }
+
+    function showConfirmation() {
+
+        var firstNames = document.getElementsByName("FirstName[]");
+        var lastNames = document.getElementsByName("LastName[]");
+        var genders = document.getElementsByName("Gender[]");
+
+        var content = "";
+
+        for (var i = 0; i < firstNames.length; i++) {
+
+            content += `
+            <div class="border rounded p-3 mb-3">
+                <h6 class="fw-bold">ADULT ${i + 1}</h6>
+                <p class="mb-1"><strong>Name:</strong> ${firstNames[i].value} ${lastNames[i].value}</p>
+                <p class="mb-0"><strong>Gender:</strong> ${genders[i].value}</p>
+            </div>
+        `;
+        }
+
+        document.getElementById("confirmationContent").innerHTML = content;
+
+        var modal = new bootstrap.Modal(document.getElementById('confirmModal'));
+        modal.show();
+    }
+
+    function submitForm() {
+        document.querySelector("form").submit();
+    }
+
+</script>

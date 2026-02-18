@@ -1,0 +1,44 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+                        <h2 class="mb-0">Admin Dashboard</h2>
+                        <span class="text-muted">Manage flights and bookings</span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="d-grid">
+                                <a href="@Url.Action("AddFlight","Admin")" class="btn btn-primary btn-lg py-4">
+                                    ✈ Add Flight
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="d-grid">
+                                <a href="@Url.Action("ViewFlights","Admin")" class="btn btn-success btn-lg py-4">
+                                    📋 View Flights
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="d-grid">
+                                <a href="@Url.Action("Logout","Account")" class="btn btn-danger btn-lg py-4">
+                                    🚪 Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

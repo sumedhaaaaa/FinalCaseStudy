@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Flight Reservation</title>
+    @Styles.Render("~/Content/css")
+    @RenderSection("styles", required: false)
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    @{
+        var userName = Session["UserName"] as string;
+        var role = Session["Role"] as string;
+        bool isLoggedIn = Session["UserId"] != null;
+    }
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            @Html.ActionLink("Flight Reservation", "Index", "Home", new { area = "" }, new { @class = "navbar-brand fw-semibold" })
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+
+                    @if (isLoggedIn && role == "Passenger")
+                    {
+                        <li class="nav-item">@Html.ActionLink("Dashboard", "Dashboard", "Passenger", null, new { @class = "nav-link" })</li>
+                        <li class="nav-item">@Html.ActionLink("Search", "Search", "Passenger", null, new { @class = "nav-link" })</li>
+                        <li class="nav-item">@Html.ActionLink("My Bookings", "MyBookings", "Passenger", null, new { @class = "nav-link" })</li>
+                    }
+                    else if (isLoggedIn && role == "Admin")
+                    {
+                        <li class="nav-item">@Html.ActionLink("Dashboard", "Dashboard", "Admin", null, new { @class = "nav-link" })</li>
+                        <li class="nav-item">@Html.ActionLink("Flights", "ViewFlights", "Admin", null, new { @class = "nav-link" })</li>
+                        <li class="nav-item">@Html.ActionLink("Add Flight", "AddFlight", "Admin", null, new { @class = "nav-link" })</li>
+                    }
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    @if (isLoggedIn)
+                    {
+                        <span class="navbar-text text-white-50 d-none d-lg-inline">@userName</span>
+                        <a class="btn btn-outline-light" href="@Url.Action("Logout", "Account")">Logout</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-light" href="@Url.Action("Login", "Account")">Login</a>
+                        <a class="btn btn-warning" href="@Url.Action("Register", "Account")">Register</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p class="text-muted mb-0">&copy; @DateTime.Now.Year Flight Reservation System</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    <!-- LOGIN REQUIRED MODAL -->
+    <!-- LOGIN REQUIRED MODAL -->
+    <div class="modal fade" id="loginModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-white p-4 rounded-3">
+
+                <h4 class="mb-3 text-center">Login Required</h4>
+
+                <div id="loginError" class="text-danger text-center mb-2"></div>
+
+                <form id="modalLoginForm">
+
+                    <div class="mb-3">
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               placeholder="Email"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               placeholder="Password"
+                               required />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Login
+                    </button>
+
+                    <div class="text-center mt-3">
+                        <a href="@Url.Action("Register","Account")"
+                           class="text-light">
+                            Create Account
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+    window.onload = function () {
+
+    var isLoggedIn = '@Session["UserId"]';
+
+    var controller = '@ViewContext.RouteData.Values["Controller"]';
+    var action = '@ViewContext.RouteData.Values["Action"]';
+
+    if (!isLoggedIn && controller === "Home" && action === "Index") {
+
+        var loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+        loginModal.show();
+    }
+};
+
+    document.getElementById("modalLoginForm").addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        var formData = new FormData(this);
+
+        fetch('@Url.Action("Login","Account")', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+
+            if (data.success) {
+
+                var loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                loginModal.hide();
+
+                location.reload(); // refresh page after login
+
+            } else {
+                document.getElementById("loginError").innerText = data.message;
+            }
+        });
+    });
+    </script>
+
+
+</body>
+</html>

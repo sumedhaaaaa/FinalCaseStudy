@@ -1,0 +1,44 @@
+﻿@{
+    ViewBag.Title = "Login";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="mb-3">Login</h2>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger" role="alert">@ViewBag.Error</div>
+                    }
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+                        <div class="mb-3">
+                            @Html.Label("loginEmail", "Email", new { @class = "form-label" })
+                            @Html.TextBox("email", null, new { @class = "form-control", id = "loginEmail", required = "required" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.Label("loginPassword", "Password", new { @class = "form-label" })
+                            @Html.Password("password", null, new { @class = "form-control", id = "loginPassword", required = "required" })
+                        </div>
+
+                        <!-- IMPORTANT: Send selected role -->
+                        <input type="hidden" name="role" value="@ViewBag.SelectedRole" />
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Login</button>
+                            <a class="btn btn-outline-secondary" href="@Url.Action("Register", "Account")">Create an account</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

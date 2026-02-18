@@ -1,0 +1,109 @@
+﻿/* Set padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input:not(.form-control):not(.form-check-input),
+select:not(.form-select):not(.form-control),
+textarea:not(.form-control) {
+    max-width: 280px;
+}
+
+/* ===== Special Fare Tabs Styling ===== */
+
+.fare-option {
+    border: 1px solid #d0d0d0;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+    min-width: 180px;
+    text-align: center;
+}
+
+    .fare-option:hover {
+        border-color: #0d6efd;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
+    }
+
+    .fare-option.active {
+        border: 2px solid #0d6efd;
+        background-color: #e7f1ff;
+    }
+
+    .fare-option h6 {
+        margin-bottom: 2px;
+        font-weight: 600;
+    }
+
+    .fare-option small {
+        color: #6c757d;
+    }
+
+.seat-map {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.row-number {
+    width: 30px;
+    text-align: right;
+    margin-right: 10px;
+    font-weight: bold;
+    color: #6c757d;
+}
+
+.seat {
+    width: 38px;
+    height: 38px;
+    background-color: #d1e7dd;
+    border-radius: 6px;
+    margin: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+    .seat:hover {
+        background-color: #0d6efd;
+        color: white;
+    }
+
+    .seat.selected {
+        background-color: #0d6efd;
+        color: white;
+    }
+
+.aisle {
+    width: 35px;
+}
+
+.modal-content.bg-dark {
+    background-color: #111 !important;
+    border: 1px solid #333;
+}

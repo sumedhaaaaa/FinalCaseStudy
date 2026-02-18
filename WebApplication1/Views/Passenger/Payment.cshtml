@@ -1,0 +1,99 @@
+﻿@using (Html.BeginForm("ConfirmPayment", "Passenger", FormMethod.Post))
+{
+    <fieldset class="mb-4">
+        <legend class="col-form-label pt-0">Select Payment Method</legend>
+        <div class="d-flex gap-4 flex-wrap">
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="paymentMethod"
+                       value="CreditCard" onclick="togglePayment('card')" required />
+                <label class="form-check-label">Credit Card</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="paymentMethod"
+                       value="DebitCard" onclick="togglePayment('card')" />
+                <label class="form-check-label">Debit Card</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="paymentMethod"
+                       value="UPI" onclick="togglePayment('upi')" />
+                <label class="form-check-label">UPI</label>
+            </div>
+        </div>
+    </fieldset>
+
+    <!-- CARD SECTION -->
+    <div id="cardSection" style="display:none;">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Card Number</label>
+                <input type="text" id="cardNumber"
+                       class="form-control"
+                       maxlength="16"
+                       onkeyup="detectCardType()" />
+                <small id="cardType" class="text-muted"></small>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Name on Card</label>
+                <input type="text" class="form-control" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Expiry</label>
+                <input type="text" class="form-control" placeholder="MM/YY" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">CVV</label>
+                <input type="password" class="form-control" maxlength="3" />
+            </div>
+        </div>
+    </div>
+
+    <!-- UPI SECTION -->
+    <div id="upiSection" style="display:none;">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">UPI ID</label>
+                <input type="text" class="form-control" placeholder="example@upi" />
+            </div>
+        </div>
+    </div>
+
+    <div class="d-grid d-md-flex justify-content-md-end gap-2 mt-4">
+        <button type="submit" class="btn btn-success btn-lg">
+            Pay & Confirm Booking
+        </button>
+    </div>
+}
+<script>
+    function togglePayment(type) {
+        document.getElementById("cardSection").style.display =
+            (type === "card") ? "block" : "none";
+
+        document.getElementById("upiSection").style.display =
+            (type === "upi") ? "block" : "none";
+    }
+
+    function detectCardType() {
+        var number = document.getElementById("cardNumber").value;
+        var typeText = "";
+
+        if (number.startsWith("4")) {
+            typeText = "Visa Card";
+        }
+        else if (number.startsWith("5")) {
+            typeText = "MasterCard";
+        }
+        else if (number.startsWith("6")) {
+            typeText = "RuPay Card";
+        }
+        else if (number.startsWith("3")) {
+            typeText = "American Express";
+        }
+
+        document.getElementById("cardType").innerText = typeText;
+    }
+</script>
